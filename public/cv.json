@@ -1,0 +1,202 @@
+{
+  "basics": {
+    "name": "Alberto Provenzano",
+    "headline": "Machine Learning Engineer at Leonardo",
+    "email": "provenzano.alberto21@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/alberto-provenzano-ba97602a7",
+    "linkedin_display": "LinkedIn",
+    "github": "https://github.com/prv2106",
+    "location": "Catania, Italy",
+    "summary": "MSc in Computer Engineering with a solid foundation in software development and AI. Hands-on experience designing, building, and deploying Deep Learning systems. Passionate about bridging the gap between technical research and production-grade software to deliver efficient and automated engineering solutions."
+  },
+  "work_experience": [
+    {
+      "company": "Leonardo S.p.A.",
+      "role": "Machine Learning Engineer",
+      "location": "Catania, Italy",
+      "period": "Apr 2026 – Present",
+      "variants": [
+        "full",
+        "1page"
+      ],
+      "highlights": [
+        {
+          "text": "Designing and implementing state-of-the-art Machine Learning models and pipelines for aerospace and defense applications.",
+          "variants": [
+            "full",
+            "1page"
+          ],
+          "featured": true
+        }
+      ]
+    },
+    {
+      "company": "STMicroelectronics Srl",
+      "role": "Machine Learning Engineer (Intern)",
+      "location": "Catania, Italy",
+      "period": "Sept 2025 – Feb 2026",
+      "variants": [
+        "full",
+        "1page"
+      ],
+      "highlights": [
+        {
+          "text": "Designed an end-to-end pipeline for SiC seed void detection, replacing manual checks with an automated system based on scSE-U-Net and Vision Transformers (ViT).",
+          "variants": [
+            "full",
+            "1page"
+          ],
+          "featured": true
+        },
+        {
+          "text": "Developed a training strategy using synthetic data generation (OpenCV/Python) to overcome label scarcity; optimized large-scale models (DINO pre-trained) via LoRA and Visual Prompt Tuning (VPT).",
+          "variants": [
+            "full",
+            "1page"
+          ],
+          "featured": true
+        },
+        {
+          "text": "Developed a patch-wise tiling strategy to efficiently process high-resolution industrial imagery; integrated Hough Transform for ROI extraction and Connected Components Analysis for defect classification.",
+          "variants": [
+            "full"
+          ],
+          "featured": false
+        },
+        {
+          "text": "Optimized inference via ONNX and INT8 Quantization to minimize memory footprint; built a Streamlit dashboard for real-time model benchmarking and \"Human-in-the-Loop\" expert validation.",
+          "variants": [
+            "full",
+            "1page"
+          ],
+          "featured": true
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Catania",
+      "degree": "MSc in Computer Engineering",
+      "location": "Catania, Italy",
+      "period": "Oct 2023 – March 2026",
+      "variants": [
+        "full",
+        "1page"
+      ],
+      "thesis": "“Seed Attach Voids Detection With Semantic Image Segmentation” – Developed at STMicroelectronics.",
+      "coursework": "Distributed Systems and Big Data, Software Engineering, Cognitive Computing and Artificial Intelligence, Deep Learning, Advanced Programming Languages.",
+      "honors": "110/110 Cum Laude | Weighted Avg. 30/30",
+      "highlights": [
+        {
+          "label": "Thesis",
+          "text": "“Seed Attach Voids Detection With Semantic Image Segmentation” – Developed at STMicroelectronics.",
+          "variants": [
+            "full",
+            "1page"
+          ]
+        },
+        {
+          "label": "Relevant Coursework",
+          "text": "Distributed Systems and Big Data, Software Engineering, Cognitive Computing and Artificial Intelligence, Deep Learning, Advanced Programming Languages.",
+          "variants": [
+            "full"
+          ]
+        },
+        {
+          "label": "Honors",
+          "text": "110/110 Cum Laude | Weighted Avg. 30/30",
+          "variants": [
+            "full",
+            "1page"
+          ]
+        }
+      ]
+    },
+    {
+      "institution": "University of Catania",
+      "degree": "BSc in Computer Engineering",
+      "location": "Catania, Italy",
+      "period": "Oct 2019 – Dec 2023",
+      "variants": [
+        "full",
+        "1page"
+      ],
+      "thesis": "“Implementation of a Single-Page Web Application in Angular”",
+      "honors": "110/110 Cum Laude | Weighted Avg. 28.23/30",
+      "highlights": [
+        {
+          "label": "Thesis",
+          "text": "“Implementation of a Single-Page Web Application in Angular”",
+          "variants": [
+            "full",
+            "1page"
+          ]
+        },
+        {
+          "label": "Honors",
+          "text": "110/110 Cum Laude | Weighted Avg. 28.23/30",
+          "variants": [
+            "full",
+            "1page"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "value": "Python, C, C++, Java",
+      "variants": [
+        "full",
+        "1page"
+      ]
+    },
+    {
+      "category": "Machine Learning & AI",
+      "value": "PyTorch, LLMs, LangChain, LangGraph, Label Studio",
+      "variants": [
+        "full",
+        "1page"
+      ]
+    },
+    {
+      "category": "MLOps",
+      "value": "MLflow, Weights & Biases, ONNX",
+      "variants": [
+        "full",
+        "1page"
+      ]
+    },
+    {
+      "category": "Infrastructure",
+      "value": "Docker, Kubernetes, CI/CD, Network Protocols",
+      "variants": [
+        "full",
+        "1page"
+      ]
+    },
+    {
+      "category": "Developer Tools",
+      "value": "Git, GitHub, Claude Code, Antigravity",
+      "variants": [
+        "full",
+        "1page"
+      ]
+    },
+    {
+      "category": "Spoken Languages",
+      "value": "Italian (Native) | English (B2 - Professional working proficiency)",
+      "variants": [
+        "full",
+        "1page"
+      ]
+    }
+  ],
+  "meta": {
+    "last_update": "07/12/2026",
+    "author": "Alberto Provenzano",
+    "version": "1.0.0"
+  }
+}

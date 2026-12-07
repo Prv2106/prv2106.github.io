@@ -1,0 +1,103 @@
+<div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,#0b1a3a_0%,#050814_60%)]"></div>
+  <canvas id="neural-canvas" class="absolute inset-0 size-full"></canvas>
+</div>
+
+<script>
+  const LINK = 120; // px, max synapse length
+  const MOUSE_R = 180;
+
+  type Node = { x: number; y: number; vx: number; vy: number; z: number; r: number };
+
+  const canvas = document.getElementById('neural-canvas') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let w = 0, h = 0, nodes: Node[] = [], raf = 0;
+  const mouse = { x: -1e4, y: -1e4 };
+
+  // Pre-rendered glow sprite: cheaper than shadowBlur on every node.
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 64;
+  {
+    const s = sprite.getContext('2d')!;
+    const g = s.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(186,230,253,1)');
+    g.addColorStop(0.15, 'rgba(56,189,248,0.9)');
+    g.addColorStop(0.45, 'rgba(59,130,246,0.25)');
+    g.addColorStop(1, 'rgba(59,130,246,0)');
+    s.fillStyle = g;
+    s.fillRect(0, 0, 64, 64);
+  }
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = w < 768 ? Math.round(30 + 15 * Math.min(1, (w * h) / 400000))
+                          : Math.round(60 + 30 * Math.min(1, (w * h) / 2000000));
+    nodes = Array.from({ length: count }, () => {
+      const z = 0.35 + Math.random() * 0.65; // depth: far nodes are small, dim, slow (bokeh)
+      return { x: Math.random() * w, y: Math.random() * h,
+               vx: (Math.random() - 0.5) * 0.35 * z, vy: (Math.random() - 0.5) * 0.35 * z,
+               z, r: 6 + z * 14 };
+    });
+  }
+
+  function frame(move: boolean) {
+    ctx.clearRect(0, 0, w, h);
+    for (const n of nodes) {
+      if (move) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < -20) n.x = w + 20; else if (n.x > w + 20) n.x = -20;
+        if (n.y < -20) n.y = h + 20; else if (n.y > h + 20) n.y = -20;
+        const dx = mouse.x - n.x, dy = mouse.y - n.y, d = Math.hypot(dx, dy);
+        if (d < MOUSE_R && d > 1) { n.x += (dx / d) * 0.35 * n.z; n.y += (dy / d) * 0.35 * n.z; }
+      }
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < LINK) {
+          ctx.strokeStyle = `rgba(56,189,248,${(1 - d / LINK) * 0.45 * Math.min(a.z, b.z)})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (dm < MOUSE_R) {
+        ctx.strokeStyle = `rgba(125,211,252,${(1 - dm / MOUSE_R) * 0.6})`;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    for (const n of nodes) {
+      const boost = Math.hypot(n.x - mouse.x, n.y - mouse.y) < MOUSE_R ? 1.35 : 1;
+      const s = n.r * boost;
+      ctx.globalAlpha = 0.35 + n.z * 0.55;
+      ctx.drawImage(sprite, n.x - s, n.y - s, s * 2, s * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop() { frame(true); raf = requestAnimationFrame(loop); }
+  function start() {
+    cancelAnimationFrame(raf);
+    if (reduce.matches) frame(false); else loop();
+  }
+
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(() => { resize(); start(); }, 150); });
+  const setPointer = (x: number, y: number) => { mouse.x = x; mouse.y = y; };
+  addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
+  addEventListener('touchmove', (e) => { const p = e.touches[0]; if (p) setPointer(p.clientX, p.clientY); }, { passive: true });
+  const clear = () => setPointer(-1e4, -1e4);
+  document.addEventListener('mouseleave', clear);
+  addEventListener('touchend', clear);
+  reduce.addEventListener('change', start);
+  document.addEventListener('visibilitychange', () => (document.hidden ? cancelAnimationFrame(raf) : start()));
+
+  resize();
+  start();
+</script>

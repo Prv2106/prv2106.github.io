@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+import { cv } from '../types/cv';
+const { name, headline, summary } = cv.basics;
+const title = `${name} · ${headline}`;
+const url = Astro.site?.href ?? 'https://prv2106.github.io/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={summary} />
+    <meta name="theme-color" content="#050814" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/images/profile.jpg', url).href} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

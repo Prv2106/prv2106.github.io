@@ -1,0 +1,24 @@
+---
+import Section from './Section.astro';
+import { cv, techTags } from '../types/cv';
+---
+<Section id="experience" title="Experience">
+  <ol class="relative ml-2 border-l border-sky-400/20">
+    {cv.work_experience.map((w, i) => (
+      <li class="relative pb-10 pl-8 last:pb-0">
+        <span class:list={['absolute -left-[7px] top-2 size-3.5 rounded-full border-2 border-cyan bg-navy-950', i === 0 && 'shadow-[0_0_12px_#38bdf8]']}></span>
+        <article class="card p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 class="text-lg font-medium">{w.role} <span class="text-sky-300">· {w.company}</span></h3>
+            <p class="font-mono text-xs text-muted">{w.period}</p>
+          </div>
+          <p class="mt-1 text-sm text-muted">{w.location}</p>
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
+            {w.highlights.map((h) => <li class="relative pl-4 before:absolute before:left-0 before:top-2.5 before:size-1 before:rounded-full before:bg-cyan">{h.text}</li>)}
+          </ul>
+          {techTags(w).length > 0 && <ul class="mt-5 flex flex-wrap gap-1.5">{techTags(w).map((t) => <li class="tag">{t}</li>)}</ul>}
+        </article>
+      </li>
+    ))}
+  </ol>
+</Section>

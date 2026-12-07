@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import { cv } from '../types/cv';
+const { name, linkedin, github, email } = cv.basics;
+---
+<footer class="border-t border-sky-400/10">
+  <div class="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 py-10 text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
+    <div class="flex gap-2">
+      {linkedin && <a class="rounded-lg p-2 hover:text-ink" href={linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a>}
+      <a class="rounded-lg p-2 hover:text-ink" href={github} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" /></a>
+      {email && <a class="rounded-lg p-2 hover:text-ink" href={`mailto:${email}`} aria-label="Email"><Icon name="mail" /></a>}
+    </div>
+    <p class="text-center">© {new Date().getFullYear()} {name}{cv.meta.last_update && <> · CV updated {cv.meta.last_update}</>}</p>
+  </div>
+</footer>
