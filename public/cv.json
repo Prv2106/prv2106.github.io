@@ -194,6 +194,38 @@
       ]
     }
   ],
+  "projects": [
+    {
+      "name": "Grideko",
+      "description": "Desktop app for macOS and Windows to plan trading card binders page by page and export them as PDF. It keeps the collection on your computer and searches Pokémon, Magic and Yu-Gi-Oh! cards through public APIs.",
+      "tags": [
+        "JavaScript",
+        "Desktop app"
+      ],
+      "github": "https://github.com/Prv2106/Grideko"
+    },
+    {
+      "name": "Valtafl",
+      "description": "Offline 3D chess game made with Godot 4, with procedurally built Norse-style pieces, a local two-player mode and a Stockfish opponent.",
+      "tags": [
+        "Godot 4",
+        "GDScript",
+        "Stockfish"
+      ],
+      "github": "https://github.com/Prv2106/valtafl"
+    },
+    {
+      "name": "TopMovies",
+      "description": "Web app to discover movies, keep a watchlist and recommend films to friends, built on TMDB data. It is a rewrite of a 2023 university project with a newer stack.",
+      "tags": [
+        "Angular",
+        "TypeScript",
+        "Hono",
+        "PostgreSQL"
+      ],
+      "github": "https://github.com/Prv2106/TopMovies"
+    }
+  ],
   "meta": {
     "last_update": "07/12/2026",
     "author": "Alberto Provenzano",

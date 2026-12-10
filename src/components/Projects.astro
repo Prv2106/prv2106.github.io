@@ -5,36 +5,33 @@ import { cv } from '../types/cv';
 const { projects } = cv;
 ---
 <Section id="projects" title="Projects">
-  {projects.length > 0 ? (
-    <div class="grid gap-4 md:grid-cols-2">
-      {projects.map((p) => (
-        <article class="card flex flex-col p-6">
-          <h3 class="text-lg font-medium">{p.name}</h3>
-          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
-          {p.tags?.length ? <ul class="mt-4 flex flex-wrap gap-1.5">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul> : null}
-          <div class="mt-5 flex gap-4 text-sm">
-            {p.github && <a class="flex items-center gap-1.5 text-sky-300 hover:text-ink" href={p.github} target="_blank" rel="noopener"><Icon name="github" class="size-4" />Code</a>}
-            {p.demo && <a class="flex items-center gap-1.5 text-sky-300 hover:text-ink" href={p.demo} target="_blank" rel="noopener"><Icon name="external" class="size-4" />Demo</a>}
-          </div>
-        </article>
-      ))}
-    </div>
-  ) : (
-    <div class="grid gap-4 md:grid-cols-5">
-      <article class="card p-6 md:col-span-3">
-        <p class="font-mono text-xs text-sky-300">MSc thesis · STMicroelectronics</p>
-        <h3 class="mt-2 text-lg font-medium">Seed attach void detection</h3>
-        <p class="mt-3 text-sm leading-relaxed text-muted">Segmentation pipeline to automate the visual inspection of high-resolution industrial images, developed during my internship. It includes synthetic data generation, model optimization for inference and a dashboard for reviewing results.</p>
-        <ul class="mt-5 flex flex-wrap gap-1.5">
-          {['PyTorch', 'Segmentation', 'ONNX'].map((t) => <li class="tag">{t}</li>)}
-        </ul>
+  <div class="grid gap-4 md:grid-cols-2">
+    <article class="card flex flex-col p-6">
+      <p class="font-mono text-xs text-sky-300">MSc thesis · STMicroelectronics</p>
+      <h3 class="mt-2 text-lg font-medium">Seed attach void detection</h3>
+      <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">Segmentation pipeline to automate the visual inspection of high-resolution industrial images, developed during my internship. It includes synthetic data generation, model optimization for inference and a dashboard for reviewing results.</p>
+      <ul class="mt-5 flex flex-wrap gap-1.5">
+        {['PyTorch', 'Segmentation', 'ONNX'].map((t) => <li class="tag">{t}</li>)}
+      </ul>
+    </article>
+    {projects.length > 0 ? projects.map((p) => (
+      <article class="card flex flex-col p-6">
+        <p class="font-mono text-xs text-muted">Side project</p>
+        <h3 class="mt-2 text-lg font-medium">{p.name}</h3>
+        <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
+        {p.tags?.length ? <ul class="mt-5 flex flex-wrap gap-1.5">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul> : null}
+        <div class="mt-5 flex gap-4 text-sm">
+          {p.github && <a class="flex items-center gap-1.5 text-sky-300 hover:text-ink" href={p.github} target="_blank" rel="noopener"><Icon name="github" class="size-4" />Code</a>}
+          {p.demo && <a class="flex items-center gap-1.5 text-sky-300 hover:text-ink" href={p.demo} target="_blank" rel="noopener"><Icon name="external" class="size-4" />Demo</a>}
+        </div>
       </article>
-      <article class="flex flex-col justify-center rounded-2xl border border-dashed border-sky-400/20 p-6 md:col-span-2">
+    )) : (
+      <article class="flex flex-col justify-center rounded-2xl border border-dashed border-sky-400/20 p-6">
         <p class="font-mono text-xs text-muted">In progress</p>
         <h3 class="mt-2 text-lg font-medium">Personal projects</h3>
         <p class="mt-3 text-sm leading-relaxed text-muted">Projects I work on in my spare time will be added here.</p>
         <a class="mt-5 flex items-center gap-1.5 text-sm text-sky-300 hover:text-ink" href={cv.basics.github} target="_blank" rel="noopener"><Icon name="github" class="size-4" />GitHub</a>
       </article>
-    </div>
-  )}
+    )}
+  </div>
 </Section>
