@@ -216,7 +216,7 @@
     },
     {
       "name": "TopMovies",
-      "description": "Web app to discover movies, keep a watchlist and recommend films to friends, built on TMDB data. It is a rewrite of a 2023 university project with a newer stack.",
+      "description": "Web app to discover movies, keep a watchlist and recommend films to friends, built on TMDB data. It is a rewrite of my BSc thesis project with a newer stack.",
       "tags": [
         "Angular",
         "TypeScript",
