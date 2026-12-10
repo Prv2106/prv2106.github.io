@@ -6,14 +6,6 @@ const { projects } = cv;
 ---
 <Section id="projects" title="Projects">
   <div class="grid gap-4 md:grid-cols-2">
-    <article class="card flex flex-col p-6">
-      <p class="font-mono text-xs text-sky-300">MSc thesis · STMicroelectronics</p>
-      <h3 class="mt-2 text-lg font-medium">Seed attach void detection</h3>
-      <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">Segmentation pipeline to automate the visual inspection of high-resolution industrial images, developed during my internship. It includes synthetic data generation, model optimization for inference and a dashboard for reviewing results.</p>
-      <ul class="mt-5 flex flex-wrap gap-1.5">
-        {['PyTorch', 'Segmentation', 'ONNX'].map((t) => <li class="tag">{t}</li>)}
-      </ul>
-    </article>
     {projects.length > 0 ? projects.map((p) => (
       <article class="card flex flex-col p-6">
         <p class="font-mono text-xs text-muted">Side project</p>
