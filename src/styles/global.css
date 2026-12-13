@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+  --color-navy-950: #050814;
+  --color-navy-900: #090d1f;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-cyan: #38bdf8;
+  --color-sapphire: #3b82f6;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: linear-gradient(180deg, #050814, #090d1f) fixed; color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { @apply font-sans text-ink antialiased; min-height: 100vh; }
+
+@utility card {
+  @apply rounded-2xl border border-sky-400/15 bg-slate-900/60 backdrop-blur-md transition duration-300;
+  &:hover { border-color: rgb(56 189 248 / 0.4); box-shadow: 0 0 15px rgb(56 189 248 / 0.2); }
+}
+@utility tag {
+  @apply inline-flex items-center rounded-md border border-sky-400/20 bg-sky-400/5 px-2 py-0.5 font-mono text-xs text-sky-300;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan;
+}
+@utility btn-primary { @apply bg-cyan text-navy-950 hover:bg-sky-300; }
+@utility btn-ghost { @apply border border-sky-400/25 text-ink hover:border-sky-400/60 hover:bg-sky-400/5; }

@@ -1,0 +1,14 @@
+---
+import Section from './Section.astro';
+import { cv, splitList } from '../types/cv';
+---
+<Section id="skills" title="Skills">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {cv.skills.map((g) => (
+      <article class="card p-6">
+        <h3 class="font-medium">{g.category}</h3>
+        <ul class="mt-4 flex flex-wrap gap-1.5">{splitList(g.value).map((s) => <li class="tag">{s}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+</Section>
